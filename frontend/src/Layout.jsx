@@ -24,7 +24,7 @@ const Layout = () => {
                 const response = await axios.get(API_URL + "/api/focus");
                 const byImage = {};
                 response.data.forEach((item) => {
-                    byImage[item.image] = { x: item.x, y: item.y, w: item.w, h: item.h };
+                    byImage[item.image] = { x: item.x, y: item.y, w: item.w, h: item.h, z: item.z || 1 };
                 });
                 setBoxes(byImage);
             } catch (error) {
@@ -145,11 +145,11 @@ const Layout = () => {
         }
     };
 
-    // "Move photo" saves where a photo sits as its focus box right away
+    // "Move or zoom photo" saves where a photo sits, and its zoom, as its focus box right away
     const savePhotoBox = async (image, box) => {
         try {
             const response = await axios.put(API_URL + "/api/focus", { image: image, ...box }, authOptions(editor.token));
-            setBox(image, { x: response.data.x, y: response.data.y, w: response.data.w, h: response.data.h });
+            setBox(image, { x: response.data.x, y: response.data.y, w: response.data.w, h: response.data.h, z: response.data.z || 1 });
             return true;
         } catch (error) {
             window.alert(serverMessage(error, "The photo’s position didn’t save. Please try again."));

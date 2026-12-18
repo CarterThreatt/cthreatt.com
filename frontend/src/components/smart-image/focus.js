@@ -24,13 +24,19 @@ export const focusKey = (src) => {
 // The photo always fills its frame (object-fit: cover), slid so the middle of the box sits in the
 // middle of the frame. If a frame is so differently shaped that the whole box can't fit, the box's
 // outer edges are trimmed evenly, but the frame is never left with empty space.
+// box.z is the zoom set with "Move photo" on the page (1 = no zoom, the photo just fills the frame).
+// A zoomed photo is scaled up around that same point and trimmed back to its frame (clipPath),
+// so the frame keeps its size and rounded corners. radius is the frame's corner radius in pixels.
 // Returns the CSS for the <img>.
-export const placePhoto = (box, frameWidth, frameHeight, photoWidth, photoHeight) => {
+export const MAX_ZOOM = 4;
+
+export const placePhoto = (box, frameWidth, frameHeight, photoWidth, photoHeight, radius) => {
     if (!box || !frameWidth || !frameHeight || !photoWidth || !photoHeight) {
         return {};
     }
-    // how much the photo is scaled to fill the frame (what object-fit: cover does)
-    const scale = Math.max(frameWidth / photoWidth, frameHeight / photoHeight);
+    const zoom = Math.min(Math.max(Number(box.z) || 1, 1), MAX_ZOOM);
+    // how much the photo is scaled to fill the frame (what object-fit: cover does), then zoomed
+    const scale = Math.max(frameWidth / photoWidth, frameHeight / photoHeight) * zoom;
 
     // slide the photo so the middle of the box sits in the middle of the frame, without
     // ever showing past the photo's edges
@@ -40,5 +46,20 @@ export const placePhoto = (box, frameWidth, frameHeight, photoWidth, photoHeight
     const centerY = ((box.y + box.h / 2) / 100) * photoHeight * scale;
     const x = extraX > 0 ? Math.min(Math.max((centerX - frameWidth / 2) / extraX, 0), 1) : 0.5;
     const y = extraY > 0 ? Math.min(Math.max((centerY - frameHeight / 2) / extraY, 0), 1) : 0.5;
-    return { objectFit: "cover", objectPosition: (x * 100).toFixed(2) + "% " + (y * 100).toFixed(2) + "%" };
+    return zoomStyle(x, y, zoom, radius);
+};
+
+// the CSS for a photo at x, y (0 to 1 across and down) and a zoom (1 or more)
+export const zoomStyle = (x, y, zoom, radius) => {
+    const position = (x * 100).toFixed(2) + "% " + (y * 100).toFixed(2) + "%";
+    const style = { objectFit: "cover", objectPosition: position };
+    if (zoom > 1.001) {
+        // scaled up around the same point the photo is positioned on, so that point stays put
+        const cut = 1 - 1 / zoom;
+        const inset = [y * cut, (1 - x) * cut, (1 - y) * cut, x * cut].map((part) => (part * 100).toFixed(3) + "%").join(" ");
+        style.transform = "scale(" + zoom.toFixed(3) + ")";
+        style.transformOrigin = position;
+        style.clipPath = "inset(" + inset + (radius ? " round " + (radius / zoom).toFixed(2) + "px" : "") + ")";
+    }
+    return style;
 };

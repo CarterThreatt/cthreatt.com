@@ -35,7 +35,7 @@
     bottom: 0;
     z-index: 900;
     padding: 12px 16px;
-    background-color: #1f3042;
+    background-color: #0F1B2D;
     color: #ffffff;
     font-family: var(--font-sans);
     box-shadow: 0 -10px 30px rgba(12, 20, 28, 0.25);
@@ -180,7 +180,7 @@
     max-width: 92vw;
     padding: 6px;
     border-radius: 14px;
-    background-color: #1f3042;
+    background-color: #0F1B2D;
     color: #ffffff;
     font-family: var(--font-sans);
     box-shadow: 0 12px 30px rgba(12, 20, 28, 0.35);
@@ -209,9 +209,43 @@
     background-color: rgba(255, 255, 255, 0.12);
 }
 
+/* the zoom slider while moving a photo */
+.photo-controls .photo-controls-zoom {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 4px;
+}
+
+.photo-controls-zoom button {
+    width: 34px;
+    padding: 6px 0;
+    font-size: 17px;
+    line-height: 1;
+}
+
+.photo-controls-zoom button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.photo-controls-zoom input {
+    width: 130px;
+    accent-color: var(--gold);
+}
+
+.photo-controls-zoom b {
+    min-width: 42px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+}
+
 .photo-controls .photo-controls-done {
-    border-color: var(--purple);
-    background-color: var(--purple);
+    border-color: var(--gold);
+    background-color: var(--gold);
+    color: #0F1B2D;
+    font-weight: 600;
 }
 
 /* links that cover a whole card would catch the click, so they step aside while editing */

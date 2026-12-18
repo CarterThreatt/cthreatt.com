@@ -1383,7 +1383,9 @@ const Focus = mongoose.model("Focus", new mongoose.Schema({
     x: Number,
     y: Number,
     w: Number,
-    h: Number
+    h: Number,
+    // the zoom set with "Move or zoom photo" on the page (1 = the photo just fills its frame)
+    z: Number
 }));
 
 app.get("/api/focus", async (req, res) => {
@@ -1400,7 +1402,9 @@ app.put("/api/focus", allow(["photos", "pages", "projects"]), async (req, res) =
         x: percent,
         y: percent,
         w: Joi.number().min(1).max(100).required(),
-        h: Joi.number().min(1).max(100).required()
+        h: Joi.number().min(1).max(100).required(),
+        // left out by the Photo Focus tab, which marks what to keep in view, so a box drawn there shows unzoomed
+        z: Joi.number().min(1).max(4).default(1)
     }).validate(req.body, { stripUnknown: true });
     if (result.error) {
         res.status(400).send(result.error.details[0].message);
@@ -1414,6 +1418,7 @@ app.put("/api/focus", allow(["photos", "pages", "projects"]), async (req, res) =
     focus.y = result.value.y;
     focus.w = Math.min(result.value.w, 100 - result.value.x);
     focus.h = Math.min(result.value.h, 100 - result.value.y);
+    focus.z = result.value.z;
     await focus.save();
     res.send(focus);
 });
