@@ -1,0 +1,7 @@
+node_modules
+.DS_Store
+# local-only file with the database password and admin key, never commit it
+.env
+
+# photos uploaded while testing on your computer (the real ones live on the Render disk)
+public/images

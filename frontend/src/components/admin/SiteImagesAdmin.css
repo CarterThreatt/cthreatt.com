@@ -1,0 +1,200 @@
+/* The Site Images tab (SiteImagesAdmin.jsx) */
+
+/* the upload box at the top */
+.si-upload {
+    margin-bottom: 22px;
+}
+
+.si-drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 30px 20px;
+    border: 2px dashed var(--lilac-line);
+    border-radius: 18px;
+    background-color: var(--surface, #ffffff);
+    text-align: center;
+    color: var(--soft);
+    font-size: 14px;
+    transition: border-color 0.15s;
+}
+
+.si-drop b {
+    font-size: 16px;
+    color: var(--blue-text, var(--blue));
+}
+
+.si-drop:hover,
+.si-drop:focus-within {
+    border-color: var(--blue);
+}
+
+/* a chosen picture, waiting for its name */
+.si-new,
+.si-done {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 20px;
+    border: 1px solid var(--lilac-line);
+    border-radius: 18px;
+    background-color: var(--surface, #ffffff);
+}
+
+.si-done {
+    margin-bottom: 26px;
+    border-color: var(--ok-line, #9ed4b0);
+}
+
+.si-done p {
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+.si-will-be {
+    margin: -4px 0 14px;
+    font-size: 14px;
+    color: var(--soft);
+}
+
+.si-will-be code,
+.si-item-text b {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13.5px;
+}
+
+.si-will-be code {
+    color: var(--ink);
+}
+
+.si-taken {
+    padding: 14px 16px;
+    border: 1px solid var(--warn-line, #f0c36b);
+    border-radius: 14px;
+    background-color: var(--warn-bg, #fff8e8);
+}
+
+.si-taken p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--warn, #6b4b00);
+}
+
+.si-new .form-field,
+.si-done .form-field {
+    margin-bottom: 12px;
+}
+
+/* a picture's preview on a checkerboard, so a white or see-through picture still shows */
+.si-thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 220px;
+    aspect-ratio: 4 / 3;
+    padding: 10px;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #8a95a0;
+    background-image:
+        linear-gradient(45deg, #a3acb6 25%, transparent 25%, transparent 75%, #a3acb6 75%),
+        linear-gradient(45deg, #a3acb6 25%, transparent 25%, transparent 75%, #a3acb6 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 8px 8px;
+}
+
+.si-thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* the list of pictures already on the server */
+.si-list-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 8px 0 12px;
+}
+
+.si-list-head h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.si-search {
+    width: 220px;
+    max-width: 100%;
+    padding: 8px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background-color: var(--surface, #ffffff);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.si-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.si-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--lilac-line);
+    border-radius: 16px;
+    background-color: var(--surface, #ffffff);
+}
+
+.si-item .si-thumb {
+    max-width: none;
+}
+
+.si-item-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.si-item-text b {
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+
+.si-item-text span {
+    font-size: 12.5px;
+    color: var(--soft);
+}
+
+.si-item-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media (min-width: 700px) {
+    .si-new,
+    .si-done {
+        grid-template-columns: 220px 1fr;
+        align-items: start;
+    }
+}
+
+/* the same small buttons as the rest of the admin */
+.si-upload .button,
+.si-done .button {
+    padding: 10px 18px;
+    font-size: 13px;
+}

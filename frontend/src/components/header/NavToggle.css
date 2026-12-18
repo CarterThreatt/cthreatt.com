@@ -1,0 +1,33 @@
+/* two lines that turn into an X */
+.nav-toggle {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.nav-toggle-line {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    height: 1.8px;
+    border-radius: 2px;
+    background-color: var(--ink);
+    transition: transform 0.3s ease, top 0.3s ease, opacity 0.2s;
+}
+
+.nav-toggle-line:nth-child(1) { top: 17px; }
+.nav-toggle-line:nth-child(2) { top: 26px; }
+.nav-toggle-line:nth-child(3) { display: none; }
+
+.nav-toggle-open .nav-toggle-line:nth-child(1) { top: 21.5px; transform: rotate(45deg); }
+.nav-toggle-open .nav-toggle-line:nth-child(2) { top: 21.5px; transform: rotate(-45deg); }
+
+@media (min-width: 1100px) {
+    .nav-toggle {
+        display: none;
+    }
+}

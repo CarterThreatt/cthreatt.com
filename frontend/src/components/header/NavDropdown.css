@@ -1,0 +1,130 @@
+.nav-drop-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    border: none;
+    background: none;
+    font-family: var(--font-sans);
+    text-align: left;
+    cursor: pointer;
+}
+
+.nav-drop-toggle svg {
+    width: 12px;
+    height: 12px;
+    margin-left: 6px;
+    transition: transform 0.25s;
+}
+
+.nav-drop.open .nav-drop-toggle svg {
+    transform: rotate(180deg);
+}
+
+/* phones: the list opens inside the menu */
+.nav-drop-list {
+    display: none;
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-drop.open .nav-drop-list {
+    display: block;
+}
+
+.nav-drop-link {
+    display: block;
+    padding: 9px 0 9px 2px;
+    color: var(--ink);
+}
+
+.nav-drop-link b {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.nav-drop-link span {
+    display: block;
+    font-size: 14px;
+    color: var(--soft);
+}
+
+.nav-drop-link:hover b,
+.nav-drop-link.active b {
+    color: var(--blue-text, var(--blue));
+}
+
+/* computers: a frosted panel under the bar */
+@media (min-width: 1100px) {
+    .nav-drop {
+        position: relative;
+    }
+
+    .nav-drop-toggle {
+        width: auto;
+    }
+
+    .nav-drop-list {
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 50%;
+        width: 300px;
+        margin: 0;
+        padding: 10px;
+        border: 1px solid var(--line, rgba(15, 24, 34, 0.08));
+        border-radius: 20px;
+        background-color: var(--header-bg, rgba(255, 255, 255, 0.92));
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        backdrop-filter: saturate(180%) blur(20px);
+        box-shadow: 0 30px 60px rgba(15, 24, 34, 0.14);
+        transform: translateX(-50%);
+    }
+
+    /* a see-through strip above the panel so the mouse can move down to it without it closing */
+    .nav-drop-list::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -16px;
+        height: 16px;
+    }
+
+    .nav-drop.open .nav-drop-list {
+        display: block;
+        animation: nav-drop-in 0.2s ease-out;
+    }
+
+    .nav-drop-link {
+        padding: 11px 14px;
+        border-radius: 14px;
+    }
+
+    .nav-drop-link b {
+        font-size: 15px;
+    }
+
+    .nav-drop-link span {
+        font-size: 13px;
+    }
+
+    .nav-drop-link:hover,
+    .nav-drop-link.active {
+        background-color: var(--mist);
+    }
+
+    @keyframes nav-drop-in {
+        from { opacity: 0; transform: translate(-50%, -6px); }
+        to { opacity: 1; transform: translate(-50%, 0); }
+    }
+}
+
+/* the small arrow after a link that opens another website */
+.nav-drop-link b .nav-drop-out {
+    display: inline;
+    margin-left: 2px;
+    font-size: 0.85em;
+    color: var(--soft);
+}

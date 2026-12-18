@@ -1,0 +1,28 @@
+/* A see-through bar that stays at the top, blurring the page behind it. The blur is on a layer
+   behind the bar (not the bar itself), because a blur on the bar would trap the phone menu inside it. */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--line, rgba(15, 24, 34, 0.08));
+}
+
+.header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--header-bg, rgba(255, 255, 255, 0.8));
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1240px;
+    height: 68px;
+    margin: 0 auto;
+    padding: 0 22px;
+}

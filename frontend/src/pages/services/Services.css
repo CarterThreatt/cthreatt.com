@@ -1,0 +1,149 @@
+.services-grid {
+    display: grid;
+    gap: 18px;
+}
+
+@media (min-width: 760px) {
+    .services-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 1100px) {
+    .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.service-card {
+    padding: 34px 30px;
+    border-radius: var(--radius-card);
+    background-color: var(--mist);
+}
+
+.service-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 24px;
+    border-radius: 15px;
+    background-color: var(--blue);
+    color: #ffffff;
+}
+
+.service-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.service-card h2 {
+    margin-bottom: 12px;
+    font-size: 24px;
+}
+
+.service-card p {
+    margin: 0 0 20px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--soft);
+}
+
+.service-card ul {
+    margin: 0;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+}
+
+.service-card li {
+    position: relative;
+    margin-bottom: 8px;
+    padding-left: 20px;
+    font-size: 15px;
+}
+
+.service-card li::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background-color: var(--gold);
+}
+
+.services-admin {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (min-width: 700px) {
+    .services-admin {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 1100px) {
+    .services-admin {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.services-admin li {
+    padding: 22px 24px;
+    border-radius: 14px;
+    background-color: var(--surface, #ffffff);
+}
+
+.services-admin b {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-display);
+    font-size: 18px;
+}
+
+.services-admin span {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--soft);
+}
+
+.services-tools {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+}
+
+@media (min-width: 960px) {
+    .services-tools {
+        grid-template-columns: 1fr 1fr;
+        gap: 72px;
+    }
+}
+
+.services-tools h2 {
+    margin-bottom: 18px;
+    font-size: clamp(30px, 3.6vw, 44px);
+}
+
+.services-tool-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.services-tool-list li {
+    padding: 10px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+}

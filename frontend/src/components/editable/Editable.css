@@ -1,0 +1,220 @@
+/* everything that can change gets a soft dashed outline while editing */
+.editable {
+    outline: 2px dashed rgba(31, 48, 66, 0.55);
+    outline-offset: 4px;
+    border-radius: 4px;
+    cursor: text;
+    transition: background-color 0.15s, outline-color 0.15s;
+}
+
+.editable:hover {
+    background-color: rgba(31, 48, 66, 0.06);
+}
+
+.editable:focus {
+    outline: 2px solid var(--purple);
+    background-color: rgba(31, 48, 66, 0.06);
+}
+
+/* photos that can be replaced */
+.editable-photo {
+    outline: 3px dashed rgba(31, 48, 66, 0.8) !important;
+    outline-offset: -3px;
+    cursor: pointer !important;
+    filter: brightness(0.92);
+}
+
+.editable-photo:hover {
+    filter: brightness(0.8);
+}
+
+.edit-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    padding: 12px 16px;
+    background-color: #1f3042;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    box-shadow: 0 -10px 30px rgba(12, 20, 28, 0.25);
+}
+
+.edit-bar-closed {
+    left: auto;
+    right: 16px;
+    bottom: 16px;
+    padding: 0;
+    border-radius: 999px;
+    background: none;
+    box-shadow: none;
+}
+
+.edit-bar-start {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 999px;
+    background-color: #1f3042;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    cursor: pointer;
+    box-shadow: 0 10px 28px rgba(12, 20, 28, 0.3);
+}
+
+.edit-bar-start:hover {
+    background-color: var(--purple-deep);
+}
+
+.edit-bar-start svg {
+    width: 18px;
+    height: 18px;
+}
+
+.edit-bar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 18px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.edit-bar-help {
+    margin: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.edit-bar-format {
+    display: flex;
+    gap: 4px;
+}
+
+.edit-bar-format button,
+.edit-bar-cancel {
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    background: none;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.edit-bar-format button:hover,
+.edit-bar-cancel:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.edit-bar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.edit-bar-save {
+    padding: 9px 20px;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--purple);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.edit-bar-save:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.edit-bar-error {
+    font-size: 13.5px;
+    color: #ffb4bd;
+}
+
+/* room so the bar never covers the footer */
+.is-editing #content {
+    padding-bottom: 90px;
+}
+
+@media (max-width: 700px) {
+    .edit-bar-help {
+        width: 100%;
+        font-size: 13px;
+    }
+}
+
+/* the photo being moved: solid outline, a hand to drag it, no dimming */
+.editable-photo.is-moving {
+    outline: 3px solid var(--purple) !important;
+    filter: none;
+    cursor: grab !important;
+    touch-action: none;
+    user-select: none;
+}
+
+.editable-photo.is-moving:active {
+    cursor: grabbing !important;
+}
+
+/* the menu floating over a photo */
+.photo-controls {
+    position: fixed;
+    z-index: 950;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: max-content;
+    max-width: 92vw;
+    padding: 6px;
+    border-radius: 14px;
+    background-color: #1f3042;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    box-shadow: 0 12px 30px rgba(12, 20, 28, 0.35);
+    transform: translateX(-50%);
+}
+
+.photo-controls span {
+    padding: 0 8px;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.photo-controls button {
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    background: none;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.photo-controls button:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.photo-controls .photo-controls-done {
+    border-color: var(--purple);
+    background-color: var(--purple);
+}
+
+/* links that cover a whole card would catch the click, so they step aside while editing */
+.is-editing .program-card-cover {
+    display: none;
+}

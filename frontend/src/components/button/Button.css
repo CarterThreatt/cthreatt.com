@@ -1,0 +1,78 @@
+/* Pill buttons in sentence case. solid is the main action, line a second choice on light
+   backgrounds, light a second choice on dark ones. */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 13px 28px;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.button:active {
+    transform: scale(0.98);
+}
+
+.button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.button-solid {
+    background-color: var(--blue);
+    color: #ffffff;
+}
+
+.button-solid:hover {
+    background-color: var(--blue-deep);
+}
+
+.button-line {
+    background-color: transparent;
+    border-color: var(--outline, rgba(15, 24, 34, 0.22));
+    color: var(--ink);
+}
+
+.button-line:hover {
+    border-color: var(--ink);
+}
+
+.button-light {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #ffffff;
+}
+
+.button-light:hover {
+    background-color: #ffffff;
+    color: var(--on-white);
+}
+
+/* the main button on the dark panels is white */
+.button-white {
+    background-color: #ffffff;
+    color: var(--on-white);
+}
+
+.button-white:hover {
+    background-color: #e8f1f6;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.button-row.centered {
+    justify-content: center;
+}

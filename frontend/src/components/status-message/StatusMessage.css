@@ -1,0 +1,37 @@
+.status-message {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 26px;
+    border-radius: 18px;
+    text-align: center;
+    background-color: var(--lavender);
+    border: 1px solid var(--lilac-line);
+}
+
+.status-message h3 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: var(--ink);
+}
+
+.status-message p {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--soft);
+}
+
+.status-message.loading h3::before {
+    content: "\2726  ";
+    color: var(--purple-text, var(--purple));
+    display: inline-block;
+    animation: twinkle 1.4s ease-in-out infinite;
+}
+
+.status-message.error {
+    background-color: var(--bad-bg, #fff1f2);
+    border-color: var(--bad-line, #f6c5ca);
+}
+
+.status-message.error h3 {
+    color: var(--bad, #b4232f);
+}

@@ -1,0 +1,64 @@
+.pricing-addons {
+    display: grid;
+    gap: 40px;
+}
+
+@media (min-width: 960px) {
+    .pricing-addons {
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 72px;
+        align-items: start;
+    }
+}
+
+.pricing-addons h2 {
+    margin-bottom: 16px;
+    font-size: clamp(30px, 3.6vw, 44px);
+}
+
+.pricing-addon-list {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+}
+
+.pricing-addon-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.pricing-addon-list b {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-display);
+    font-size: 20px;
+}
+
+.pricing-addon-list span {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--soft);
+}
+
+.pricing-addon-list strong {
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+.pricing-more {
+    margin: 30px 0 0;
+    text-align: center;
+    color: var(--soft);
+}
+
+.pricing-more a {
+    font-weight: 600;
+    color: var(--blue-text, var(--blue));
+}

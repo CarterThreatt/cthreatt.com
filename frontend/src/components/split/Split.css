@@ -1,0 +1,43 @@
+.split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 44px;
+    align-items: center;
+}
+
+.split-text h2 {
+    max-width: 20ch;
+    margin-bottom: 22px;
+    font-size: clamp(24px, 2.8vw, 34px);
+    color: var(--ink);
+}
+
+.split-text h3 {
+    margin: 28px 0 8px;
+    font-size: 21px;
+    color: var(--ink);
+}
+
+.split-text .button-row {
+    margin-top: 32px;
+}
+
+/* a single photo beside the words */
+.split-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-photo);
+}
+
+@media (min-width: 900px) {
+    .split {
+        grid-template-columns: 1fr 1.05fr;
+        gap: clamp(56px, 7vw, 104px);
+    }
+
+    .split-flip .split-media {
+        order: -1;
+    }
+}

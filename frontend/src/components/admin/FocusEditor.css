@@ -1,0 +1,116 @@
+.focus-help {
+    margin: 0 0 16px;
+    color: var(--soft);
+}
+
+.focus-help b {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.focus-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+/* the photo with the box over it; everything outside the box is dimmed */
+.focus-stage {
+    position: relative;
+    justify-self: center;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: var(--plum-deep);
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+}
+
+.focus-stage img {
+    display: block;
+    max-width: 100%;
+    max-height: 56vh;
+    pointer-events: none;
+}
+
+.focus-box {
+    position: absolute;
+    border: 2px solid #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 0 0 9999px rgba(12, 20, 30, 0.55), 0 0 0 3px var(--purple);
+    cursor: move;
+}
+
+.focus-handle {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--purple);
+    border-radius: 50%;
+    background-color: #ffffff;
+}
+
+.focus-nw { top: -9px; left: -9px; cursor: nwse-resize; }
+.focus-ne { top: -9px; right: -9px; cursor: nesw-resize; }
+.focus-sw { bottom: -9px; left: -9px; cursor: nesw-resize; }
+.focus-se { bottom: -9px; right: -9px; cursor: nwse-resize; }
+
+.focus-previews-title {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--soft);
+}
+
+.focus-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    align-items: end;
+}
+
+.focus-preview-grid figure {
+    margin: 0;
+}
+
+.focus-preview-grid div {
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: var(--plum-deep);
+}
+
+.focus-preview-grid img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.focus-preview-grid figcaption {
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--soft);
+}
+
+@media (min-width: 820px) {
+    .focus-main {
+        grid-template-columns: 1.5fr 1fr;
+        align-items: start;
+    }
+
+    .focus-preview-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Save stays in view at the bottom of the pop up while looking at the previews */
+.focus-editor .item-form-actions {
+    position: sticky;
+    bottom: -30px;
+    margin: 16px -30px -30px;
+    padding: 14px 30px 18px;
+    border-top: 1px solid var(--line);
+    background-color: var(--surface, #ffffff);
+}

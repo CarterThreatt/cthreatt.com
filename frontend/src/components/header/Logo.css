@@ -1,0 +1,28 @@
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    flex-shrink: 0;
+    color: var(--ink);
+}
+
+.logo svg {
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.logo:hover svg {
+    transform: rotate(-6deg);
+}
+
+.logo-word {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.logo-dot {
+    color: var(--gold);
+}

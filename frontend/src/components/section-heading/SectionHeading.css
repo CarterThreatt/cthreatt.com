@@ -1,0 +1,22 @@
+.section-heading {
+    margin-bottom: clamp(32px, 4.5vw, 52px);
+}
+
+.section-heading h2 {
+    max-width: 24ch;
+    font-size: clamp(24px, 3vw, 36px);
+}
+
+.section-heading.centered h2 {
+    margin: 0 auto;
+}
+
+.section-heading .lead {
+    max-width: 620px;
+    margin-top: 16px;
+}
+
+.section-heading.centered .lead {
+    margin-left: auto;
+    margin-right: auto;
+}

@@ -1,0 +1,20 @@
+.form-result {
+    margin: 10px 0 0;
+    font-size: 14.5px;
+}
+
+.form-result:empty {
+    display: none;
+}
+
+.form-result.pending {
+    color: var(--soft);
+}
+
+.form-result.success {
+    color: var(--ok, #1f7a4d);
+}
+
+.form-result.error {
+    color: var(--bad, #b4232f);
+}

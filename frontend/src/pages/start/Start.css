@@ -1,0 +1,143 @@
+.start-grid {
+    display: grid;
+    gap: 40px;
+    align-items: start;
+}
+
+@media (min-width: 980px) {
+    .start-grid {
+        grid-template-columns: 1.5fr 1fr;
+        gap: 56px;
+    }
+}
+
+.start-card {
+    padding: clamp(26px, 4vw, 44px);
+    border-radius: var(--radius-card);
+    background-color: var(--surface, #ffffff);
+}
+
+.start-section-label {
+    margin: 0 0 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue-text, var(--blue));
+}
+
+.start-section-label + .start-row,
+.start-card form > .start-section-label:not(:first-child) {
+    margin-top: 0;
+}
+
+.start-card form > .start-section-label:not(:first-child) {
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+}
+
+.start-row {
+    display: grid;
+    gap: 0 18px;
+}
+
+@media (min-width: 640px) {
+    .start-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.start-optional {
+    font-weight: 400;
+    color: var(--soft);
+}
+
+.start-card .button {
+    margin-top: 6px;
+}
+
+/* the box only spam bots see */
+.start-trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.start-sent {
+    padding: 20px 0;
+}
+
+.start-sent-mark {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 22px;
+    border-radius: 16px;
+    background-color: var(--blue);
+    color: #ffffff;
+    font-size: 26px;
+}
+
+.start-sent h2 {
+    margin-bottom: 14px;
+    font-size: clamp(26px, 3vw, 34px);
+}
+
+.start-sent p {
+    margin: 0 0 12px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--soft);
+}
+
+.start-next {
+    margin: 0 0 36px;
+    padding: 0;
+    list-style: none;
+    counter-reset: next;
+}
+
+.start-next li {
+    position: relative;
+    margin-bottom: 22px;
+    padding-left: 48px;
+    counter-increment: next;
+}
+
+.start-next li::before {
+    content: counter(next);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background-color: var(--surface, #ffffff);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--blue-text, var(--blue));
+}
+
+.start-next b {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 17px;
+}
+
+.start-next span {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--soft);
+}
+
+.start-direct a {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--blue-text, var(--blue));
+}

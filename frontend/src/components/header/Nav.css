@@ -1,0 +1,77 @@
+.nav {
+    display: flex;
+    align-items: center;
+}
+
+/* phones and tablets: the menu fills the screen under the bar */
+.nav-list {
+    position: fixed;
+    top: 68px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+    padding: 18px 28px 40px;
+    list-style: none;
+    overflow-y: auto;
+    background-color: var(--surface, #ffffff);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.nav-list.show {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition: opacity 0.25s ease, transform 0.3s ease, visibility 0s;
+}
+
+.nav-give {
+    margin-top: 22px;
+}
+
+.nav-give-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background-color: var(--blue);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+    transition: background-color 0.2s;
+}
+
+.nav-give-link:hover {
+    background-color: var(--blue-deep);
+}
+
+@media (min-width: 1100px) {
+    .nav-list {
+        position: static;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 0;
+        overflow: visible;
+        background: none;
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        transition: none;
+    }
+
+    .nav-give {
+        margin: 0 0 0 14px;
+    }
+
+    .nav-give-link {
+        padding: 8px 18px;
+        font-size: 14.5px;
+    }
+}

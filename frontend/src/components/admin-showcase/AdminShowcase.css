@@ -1,0 +1,209 @@
+.showcase {
+    position: relative;
+    padding: 0 0 70px 0;
+    user-select: none;
+}
+
+.showcase-window {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    background-color: #1a1c27;
+    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
+    font-size: 13px;
+    color: #c9ccd8;
+}
+
+.showcase-side {
+    padding: 16px 10px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #151721;
+}
+
+.showcase-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 6px 16px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.showcase-tab {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+    padding: 7px 10px;
+    border-radius: 8px;
+}
+
+.showcase-tab.is-on {
+    background-color: rgba(154, 165, 245, 0.16);
+    color: #ffffff;
+}
+
+.showcase-tab b {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background-color: var(--gold);
+    color: #14161f;
+    font-size: 11px;
+}
+
+.showcase-main {
+    padding: 20px;
+}
+
+.showcase-hello {
+    margin: 0 0 14px;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.showcase-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.showcase-tiles div {
+    padding: 12px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.showcase-tiles b {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: #ffffff;
+}
+
+.showcase-tiles span {
+    font-size: 11.5px;
+    color: #9ea2b6;
+}
+
+.showcase-card {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.showcase-card p {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 7px;
+}
+
+.showcase-card p span {
+    margin-left: auto;
+    color: #7f849a;
+}
+
+.showcase-card-title {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8e93a8 !important;
+}
+
+.showcase-card i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.dot-indigo { background-color: #9aa5f5; }
+.dot-gold { background-color: var(--gold); }
+.dot-green { background-color: #63c58d; }
+
+/* the floating "Edit this page" card */
+.showcase-edit {
+    position: absolute;
+    right: -8px;
+    bottom: 0;
+    width: min(330px, 78%);
+    padding: 16px 18px 18px;
+    border-radius: 14px;
+    background-color: #ffffff;
+    color: #14161f;
+    box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.55);
+    transform: rotate(-1.5deg);
+}
+
+.showcase-edit-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #2e3a8c;
+}
+
+.showcase-edit-bar button {
+    padding: 4px 12px;
+    border: 0;
+    border-radius: 999px;
+    background-color: #2e3a8c;
+    color: #ffffff;
+    font: inherit;
+    font-size: 10.5px;
+}
+
+.showcase-edit-title {
+    margin: 0 0 6px;
+    padding: 6px 8px;
+    border: 1.5px dashed #9aa5f5;
+    border-radius: 8px;
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.showcase-edit-title u {
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 3px;
+}
+
+.showcase-caret {
+    display: inline-block;
+    width: 2px;
+    height: 18px;
+    margin-left: 2px;
+    vertical-align: -3px;
+    background-color: #2e3a8c;
+    animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+    50% { opacity: 0; }
+}
+
+.showcase-edit-text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #5a5e6e;
+}
+
+@media (max-width: 600px) {
+    .showcase-window {
+        grid-template-columns: 1fr;
+    }
+
+    .showcase-side {
+        display: none;
+    }
+}

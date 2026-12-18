@@ -1,0 +1,543 @@
+/* Generic styles only. Each page and component has its own css file next to it. */
+
+/* Brand (see the brand guide): Ink #14161F, Indigo #2E3A8C, Sweetgrass gold #D4A852 and Paper #F5F4EF.
+   Bricolage Grotesque for titles, Inter for everything else, JetBrains Mono for small labels.
+   The fonts load from Google Fonts in public/index.html. */
+
+:root {
+    /* Ink: words and dark panels */
+    --ink: #14161f;
+    /* words on buttons that stay white in dark mode too (they sit on photos and color) */
+    --on-white: #14161f;
+    /* Indigo, the brand color. The shared components call it navy and blue. */
+    --navy: #2e3a8c;
+    --navy-deep: #222b6b;
+    --blue: #2e3a8c;
+    --blue-deep: #222b6b;
+    /* Periwinkle: Indigo, lightened, for accents on dark panels */
+    --sky: #9aa5f5;
+    /* Sweetgrass gold: the period in the logo, badges and small highlights. Use it sparingly. */
+    --gold: #d4a852;
+    --grey: #d4a852;
+
+    /* Paper: the warm off-white the panels sit on */
+    --mist: #f5f4ef;
+    --mist-2: #ebe9e1;
+    --soft: #5a5e6e;
+    --line: #e2e0d8;
+    --gradient: linear-gradient(100deg, #14161f 0%, #2e3a8c 100%);
+    /* soft tints of the brand colors, for panels and cards */
+    --tint: #eeeff8;
+    --tint-navy: #ecedf7;
+    --tint-blue: #eef0fb;
+    --tint-grey: #f4efe3;
+
+    /* the names the shared components were first written with, pointed at the brand colors */
+    --purple: var(--navy);
+    --purple-deep: var(--navy-deep);
+    --cyan: var(--sky);
+    --cyan-deep: #5b67c9;
+    --tint-purple: var(--tint-navy);
+    --tint-cyan: var(--tint-grey);
+    --lavender: var(--mist);
+    --lavender-2: var(--mist-2);
+    --lilac-line: var(--line);
+    --plum: var(--ink);
+    --plum-deep: #0c0d13;
+
+    --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --font-serif: var(--font-display);
+
+    --radius-photo: 22px;
+    --radius-card: 18px;
+    --radius-panel: 28px;
+    /* the paper-colored gap between panels */
+    --gap: 14px;
+    --space: clamp(64px, 8vw, 112px);
+
+    /* tells the browser this site has its own light and dark looks */
+    color-scheme: light;
+}
+
+/* ---------- Dark mode ----------
+   src/theme.js puts data-theme="dark" on the page when the visitor picks Dark in the footer,
+   or picks Auto and their phone or computer is in dark mode.
+   The colors above get dark versions here. The other names below are only set in dark mode;
+   in light mode each css file falls back to its own original color, written right after the name,
+   like var(--surface, #ffffff). To change a dark color, change it here. */
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* the page, the quiet bands, and the footer: Ink, deepened, with a little indigo in it */
+    --mist: #0e0f16;
+    --mist-2: #171925;
+    --line: #262938;
+    --line-soft: #1d202c;
+    --line-strong: #353949;
+    --outline: rgba(255, 255, 255, 0.24);
+
+    /* the panels and cards, and the dark bands (a little deeper than the page) */
+    --surface: #161823;
+    --night: #08090d;
+
+    --tint: #1a1d33;
+    --tint-navy: #1c1f38;
+    --tint-blue: #191d3a;
+    --tint-grey: #211e18;
+    --tint-purple: var(--tint-navy);
+    --tint-cyan: var(--tint-grey);
+    --tint-2: #23274a;
+    --switch-off: #353949;
+    --logo-tile: #eceef5;
+
+    /* words */
+    --ink: #eceef5;
+    --soft: #a6aabd;
+    --body: #d3d6e3;
+    --nav-text: rgba(236, 238, 245, 0.85);
+    --purple-text: #b9c0f7;
+    --blue-text: #9aa5f5;
+    --cyan-text: #b9c0f7;
+    --blue: #4a57c4;
+    --blue-deep: #5b67d6;
+
+    /* the bar across the top, and menus that drop down from it */
+    --header-bg: rgba(14, 15, 22, 0.85);
+
+    /* good, warning, and problem messages */
+    --ok: #7fd9a6;
+    --ok-bg: #12301f;
+    --ok-line: #2a5c3f;
+    --bad: #ff9aa5;
+    --bad-bg: #3a1622;
+    --bad-line: #6e2a38;
+    --warn: #f2c46d;
+    --warn-bg: #33270f;
+    --warn-line: #6b5420;
+}
+
+/* the logo: the white one shows only in dark mode (header and footer) */
+.logo-dark,
+[data-theme="dark"] .logo-light {
+    display: none !important;
+}
+
+[data-theme="dark"] .logo-dark {
+    display: block !important;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--ink);
+    /* the page is a soft gray; each section sits on it as its own white panel */
+    background-color: var(--mist);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#content {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.page {
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+/* Titles are Bricolage Grotesque, set tight */
+h1, h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+}
+
+h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* The width every band of content lines up to */
+.inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 22px;
+}
+
+/* Padding shared by every band of content on every page */
+.content-section {
+    padding: var(--space) 0;
+}
+
+/* Panels: sections with rounded corners and a gray gap around them, so each part of a
+   page reads as its own piece. White by default; alt sections are a soft blue, so a page goes
+   color (the title), white, blue, white... and ends on the dark band. */
+.content-section,
+.panel {
+    margin: var(--gap) var(--gap) 0;
+    border-radius: var(--radius-panel);
+    background-color: var(--surface, #ffffff);
+}
+
+.content-section-alt {
+    background-color: var(--tint);
+}
+
+.content-section-dark {
+    background-color: var(--night, var(--ink));
+    color: #ffffff;
+}
+
+/* the last panel on a page leaves a gap above the footer */
+.page > :last-child {
+    margin-bottom: var(--gap);
+}
+
+/* a short label above a title: small monospaced capitals, the brand's "code comment" voice */
+.eyebrow {
+    margin: 0 0 16px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue-text, var(--blue));
+}
+
+.lead {
+    margin: 0;
+    font-size: clamp(18px, 1.6vw, 21px);
+    line-height: 1.6;
+    color: var(--soft);
+}
+
+.content-section-dark .lead {
+    color: #c5c8d8;
+}
+
+.content-section-dark .eyebrow {
+    color: var(--cyan-text, var(--cyan));
+}
+
+.centered {
+    text-align: center;
+}
+
+.no-results {
+    text-align: center;
+    color: var(--soft);
+}
+
+/* grids for cards: 1 column on phones, more on bigger screens */
+.grid-2, .grid-3, .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 760px) {
+    .grid-2, .grid-3 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1000px) {
+    .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* a photo that fills a banner or card behind its words (SmartImage keeps its focus box in view) */
+.hero-photo {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.not-found-buttons {
+    margin-top: 28px;
+}
+
+/* paragraphs that can be edited on the site lose their classes when saved,
+   so the box around them gives them the big "lead" look instead */
+.rich-lead p {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.65;
+    color: var(--soft);
+}
+
+.rich-lead p + p {
+    margin-top: 18px;
+}
+
+.rich-lead a {
+    color: var(--blue-text, var(--blue));
+    text-decoration: underline;
+}
+
+/* the empty space while an old address is being redirected */
+.not-found-waiting {
+    min-height: 70vh;
+}
+
+/* ---------- shared pieces for the program pages ---------- */
+
+/* long paragraphs (also inside Editable rich boxes, which lose their classes when saved) */
+.prose {
+    max-width: 68ch;
+}
+
+.prose p {
+    margin: 0 0 20px;
+    font-size: 18px;
+    line-height: 1.72;
+    color: var(--soft);
+}
+
+.prose p:last-child {
+    margin-bottom: 0;
+}
+
+/* in a longer passage, the first paragraph reads as the headline sentence and the rest support it */
+.prose > p:first-child:not(:only-child) {
+    margin-bottom: 24px;
+    font-size: clamp(19px, 1.7vw, 22px);
+    line-height: 1.55;
+    color: var(--ink);
+}
+
+.prose a {
+    color: var(--blue-text, var(--blue));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.prose strong,
+.prose b {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+/* a block for each option, like the application requirements: a quiet panel, no border or shadow */
+.info-card {
+    padding: 34px 30px 32px;
+    border-radius: var(--radius-card);
+    background-color: var(--mist);
+}
+
+/* each card in a row gets one of the brand's tints, so a set of options reads at a glance */
+.info-card:nth-child(3n+1) {
+    background-color: var(--tint-purple);
+}
+
+.info-card:nth-child(3n+2) {
+    background-color: var(--tint-blue);
+}
+
+.info-card:nth-child(3n) {
+    background-color: var(--tint-cyan);
+}
+
+.content-section-alt .info-card {
+    background-color: var(--surface, #ffffff);
+}
+
+.info-card h3::before {
+    content: "";
+    display: block;
+    width: 32px;
+    height: 4px;
+    margin-bottom: 18px;
+    border-radius: 4px;
+    background-color: var(--purple);
+}
+
+.info-card:nth-child(3n+1) h3 {
+    color: var(--purple-text, var(--purple-deep));
+}
+
+.info-card:nth-child(3n+2) h3 {
+    color: var(--blue-text, var(--blue-deep));
+}
+
+.info-card:nth-child(3n+2) h3::before {
+    background-color: var(--blue);
+}
+
+.info-card:nth-child(3n) h3 {
+    color: var(--cyan-text, var(--cyan-deep));
+}
+
+.info-card:nth-child(3n) h3::before {
+    background-color: var(--cyan);
+}
+
+.info-card h3 {
+    margin-bottom: 14px;
+    font-size: 23px;
+    color: var(--ink);
+}
+
+.info-card p {
+    margin: 0 0 12px;
+    font-size: 16.5px;
+    line-height: 1.65;
+    color: var(--soft);
+}
+
+.info-card p:last-child {
+    margin-bottom: 0;
+}
+
+.info-card-note {
+    font-weight: 700;
+    color: var(--blue-text, var(--blue)) !important;
+}
+
+/* a dark panel that stands out, like the emergency maintenance number */
+.callout {
+    position: relative;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: clamp(40px, 6vw, 64px) clamp(26px, 5vw, 64px);
+    border-radius: var(--radius-photo);
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(63, 143, 181, 0.35) 0%, rgba(63, 143, 181, 0) 55%),
+        radial-gradient(ellipse at 0% 100%, rgba(31, 48, 66, 0.7) 0%, rgba(31, 48, 66, 0) 60%),
+        var(--night, var(--ink));
+    color: #ffffff;
+    text-align: center;
+    overflow: hidden;
+}
+
+.callout h2,
+.callout h3 {
+    margin-bottom: 14px;
+    color: #ffffff;
+}
+
+.callout h3 {
+    font-size: clamp(22px, 2.4vw, 28px);
+}
+
+.callout p {
+    margin: 0 auto 10px;
+    max-width: 60ch;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #d3dbe3;
+}
+
+.callout strong {
+    color: #ffffff;
+}
+
+.callout .button-row {
+    justify-content: center;
+    margin-top: 26px;
+}
+
+/* one video centered under a heading */
+.video-single {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+/* a link styled as a button, for addresses outside this site */
+a.button {
+    text-align: center;
+}
+
+/* there for Google and screen readers, but not shown (like the homepage's title over its video) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* the admin screens stay on the plain page background */
+.content-section-alt.admin-page {
+    background-color: transparent;
+}
+
+/* the brand's stacked waves behind a dark panel (images.waves), with the panel's words on top */
+.waves-bg {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--navy);
+    background-size: cover;
+    background-position: center bottom;
+    color: #ffffff;
+}
+
+/* a short line on a dark panel that links somewhere, like "Visit the site ↗" */
+.out-arrow {
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 0.85em;
+}

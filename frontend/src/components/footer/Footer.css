@@ -1,0 +1,129 @@
+.footer {
+    margin: var(--gap);
+    padding: clamp(56px, 7vw, 84px) 0 28px;
+    border-radius: var(--radius-panel);
+    background-color: var(--night, #14161f);
+    background-image:
+        radial-gradient(ellipse 60% 70% at 100% 0%, rgba(46, 58, 140, 0.55) 0%, rgba(46, 58, 140, 0) 70%),
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: auto, 44px 44px, 44px 44px;
+    color: #c9ccd8;
+}
+
+.footer-top {
+    display: grid;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 900px) {
+    .footer-top {
+        grid-template-columns: 1.1fr 1fr;
+    }
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+}
+
+.footer-tag {
+    max-width: 40ch;
+    margin: 0 0 26px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #c9ccd8;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+.footer-links a,
+.footer-area {
+    display: block;
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: #e6e8f0;
+}
+
+.footer-area {
+    color: #9b9fb0;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.footer-heading {
+    margin: 0 0 16px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8e93a8;
+}
+
+.footer-social {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.footer-social a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+}
+
+.footer-social svg {
+    width: 19px;
+    height: 19px;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    padding-top: 24px;
+    font-size: 14px;
+    color: #9b9fb0;
+}
+
+.footer-copy {
+    margin: 0;
+    flex: 1 1 280px;
+}
+
+.footer-privacy:hover,
+.footer-admin:hover {
+    color: #ffffff;
+}
+
+.footer-admin {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.7;
+}
+
+.footer-admin svg {
+    width: 14px;
+    height: 14px;
+}

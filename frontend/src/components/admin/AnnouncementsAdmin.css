@@ -1,0 +1,170 @@
+.home-video-admin {
+    margin-bottom: 44px;
+    padding: 22px 24px;
+    border-radius: 20px;
+    border: 1px solid var(--lilac-line);
+    background-color: var(--surface, #ffffff);
+}
+
+.home-video-admin-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.home-video-admin-head h2 {
+    font-size: clamp(26px, 3vw, 32px);
+}
+
+.home-video-admin-head p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--soft);
+}
+
+/* the on/off switch */
+.hva-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--purple-text, var(--purple-deep));
+}
+
+.hva-switch input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 46px;
+    height: 26px;
+    margin: 0;
+    border-radius: 999px;
+    background-color: var(--switch-off, #d6dbe1);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.hva-switch input::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+.hva-switch input:checked {
+    background-color: var(--purple);
+}
+
+.hva-switch input:checked::after {
+    transform: translateX(20px);
+}
+
+.hva-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 18px;
+}
+
+.hva-preview img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    background-color: var(--plum-deep);
+}
+
+.hva-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.hva-actions .button {
+    padding: 10px 20px;
+    font-size: 12px;
+}
+
+@media (min-width: 820px) {
+    .hva-fields {
+        grid-template-columns: 300px 1fr;
+    }
+}
+
+/* ---------- the three panels that open and close ---------- */
+.ann-panel {
+    margin-bottom: 12px;
+    border-radius: 20px;
+    border: 1px solid var(--lilac-line);
+    background-color: var(--surface, #ffffff);
+}
+
+.ann-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    width: 100%;
+    padding: 18px 22px;
+    border: 0;
+    border-radius: 20px;
+    background: none;
+    font-family: var(--font-sans);
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.ann-panel-head:hover {
+    background-color: var(--lavender);
+}
+
+.ann-panel-head svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--purple-text, var(--purple));
+    transition: transform 0.2s;
+}
+
+.ann-panel-head[aria-expanded="true"] svg {
+    transform: rotate(90deg);
+}
+
+.ann-panel-head h2 {
+    margin: 0;
+    font-size: clamp(22px, 2.6vw, 26px);
+}
+
+.ann-panel-summary {
+    font-size: 14px;
+    color: var(--soft);
+}
+
+.ann-panel-body {
+    padding: 0 22px 22px;
+}
+
+/* inside a panel, the list and the video form don't need their own box or big title */
+.ann-panel-body .admin-section-head {
+    margin-bottom: 6px;
+}
+
+.ann-panel-body .home-video-admin {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}

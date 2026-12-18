@@ -1,0 +1,31 @@
+.nav-link {
+    display: block;
+    padding: 12px 0;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--ink);
+    transition: color 0.15s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--blue-text, var(--blue));
+}
+
+@media (min-width: 1100px) {
+    .nav-link {
+        padding: 8px 12px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--nav-text, rgba(15, 24, 34, 0.82));
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+        color: var(--ink);
+    }
+
+    .nav-link.active {
+        color: var(--blue-text, var(--blue));
+    }
+}

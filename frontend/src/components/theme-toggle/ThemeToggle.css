@@ -1,0 +1,29 @@
+/* the Auto / Light / Dark switch in the footer */
+.theme-toggle {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background-color: var(--surface, #ffffff);
+    border: 1px solid var(--line);
+}
+
+.theme-toggle button {
+    padding: 5px 13px;
+    border: none;
+    border-radius: 999px;
+    background: none;
+    color: var(--soft);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.theme-toggle button:hover {
+    color: var(--ink);
+}
+
+.theme-toggle button.theme-toggle-on {
+    background-color: var(--purple);
+    color: #ffffff;
+}

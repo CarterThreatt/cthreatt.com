@@ -1,0 +1,134 @@
+/* The Privacy & Cookie Policy: easy-to-read lines, the site's headings */
+.policy-text {
+    max-width: 760px;
+    margin: 0 auto;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--ink);
+}
+
+.policy-text h2 {
+    margin: 52px 0 14px;
+    font-size: clamp(22px, 2.4vw, 28px);
+    color: var(--ink);
+}
+
+.policy-text h2:first-child {
+    margin-top: 0;
+}
+
+.policy-text h3 {
+    margin: 32px 0 10px;
+    font-family: var(--font-sans);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--purple-text, var(--purple));
+}
+
+.policy-text p {
+    margin: 0 0 16px;
+}
+
+.policy-text ul {
+    margin: 0 0 18px;
+    padding-left: 22px;
+}
+
+.policy-text li {
+    margin: 0 0 8px;
+}
+
+.policy-text li ul {
+    margin: 8px 0 0;
+}
+
+.policy-text li::marker {
+    color: var(--blue-text, var(--blue));
+}
+
+.policy-text strong {
+    font-weight: 700;
+}
+
+.policy-text a {
+    color: var(--blue-text, var(--blue));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+.policy-text code {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--mist);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85em;
+}
+
+/* the cookie table: scrolls sideways on its own on small screens */
+.policy-table {
+    margin: 8px 0 24px;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+.policy-table table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.policy-table th {
+    padding: 12px 14px;
+    background: var(--tint);
+    font-weight: 700;
+    text-align: left;
+    vertical-align: bottom;
+}
+
+.policy-table td {
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+}
+
+/* phones: each table row becomes a card, with the column name in front of each line */
+@media (max-width: 700px) {
+    .policy-table {
+        border: none;
+        overflow: visible;
+    }
+
+    .policy-table table {
+        min-width: 0;
+    }
+
+    .policy-table thead {
+        display: none;
+    }
+
+    .policy-table tr {
+        display: block;
+        margin-bottom: 14px;
+        padding: 12px 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+    }
+
+    .policy-table td {
+        display: block;
+        padding: 4px 0;
+        border-top: none;
+    }
+
+    .policy-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--purple-text, var(--purple));
+    }
+}

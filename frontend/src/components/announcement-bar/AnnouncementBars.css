@@ -1,0 +1,90 @@
+.bar {
+    color: #ffffff;
+}
+
+.bar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 14px;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    text-align: center;
+}
+
+.bar-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.bar-title svg {
+    width: 17px;
+    height: 17px;
+    flex: none;
+}
+
+.bar-details {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    opacity: 0.95;
+}
+
+.bar-button {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background-color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform 0.2s;
+}
+
+.bar-button:hover {
+    transform: translateY(-1px);
+}
+
+/* the themes */
+/* Indigo (bar-navy), Ink (bar-blue) and Sweetgrass (bar-grey) keep the class names the shared code started with */
+.bar-navy { background: linear-gradient(90deg, #222b6b, #2e3a8c 50%, #222b6b); }
+.bar-navy .bar-button { color: #222b6b; }
+
+.bar-blue { background: linear-gradient(90deg, #0c0d13, #14161f 50%, #0c0d13); }
+.bar-blue .bar-button { color: #14161f; }
+
+.bar-grey { background: linear-gradient(90deg, #c99a3e, #d4a852 50%, #c99a3e); color: #14161f; }
+.bar-grey .bar-button { background-color: #14161f; color: #ffffff; }
+
+.bar-green { background: linear-gradient(90deg, var(--ok, #154d2a), var(--ok, #1f6b3a) 50%, var(--ok, #154d2a)); }
+.bar-green .bar-button { color: #154d2a; }
+
+/* phones: a touch smaller so a bar doesn't take over the screen */
+@media (max-width: 759px) {
+    .bar-title,
+    .bar-details {
+        font-size: 15px;
+    }
+
+    .bar-button {
+        font-size: 14px;
+    }
+}
+
+/* on computers the details sit between the title and the button with a thin line before them */
+@media (min-width: 760px) {
+    .bar-details {
+        padding-left: 14px;
+        border-left: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .bar-grey .bar-details {
+        border-left-color: rgba(42, 31, 21, 0.35);
+    }
+}

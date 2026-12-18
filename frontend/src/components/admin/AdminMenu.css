@@ -1,0 +1,148 @@
+/* The admin menu's search box, sliding groups, and search results (see AdminMenu.jsx).
+   The menu's other styles (the phone button, the items) are in pages/admin/Admin.css. */
+
+.admin-menu-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border: 1px solid var(--lilac-line);
+    border-radius: 12px;
+    background-color: var(--surface, #ffffff);
+    color: var(--soft);
+}
+
+.admin-menu-search:focus-within {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(0, 90, 128, 0.15);
+}
+
+.admin-menu-search svg {
+    flex: none;
+    width: 15px;
+    height: 15px;
+}
+
+.admin-menu-search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.admin-menu-search input::placeholder {
+    color: var(--soft);
+}
+
+/* Dashboard and the sections that are on their own */
+.admin-menu-home,
+.admin-menu-solo {
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+/* a group that slides open */
+.admin-acc {
+    margin-bottom: 4px;
+}
+
+.admin-acc-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.admin-acc-head:hover {
+    background-color: var(--lavender);
+}
+
+.admin-acc-head span {
+    flex: 1;
+}
+
+/* how many sections are inside, or the one you're in */
+.admin-acc-head small {
+    max-width: 50%;
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--soft);
+}
+
+.admin-acc-head.has-current small {
+    color: var(--purple-text, var(--purple-deep));
+}
+
+.admin-acc-head svg {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    color: var(--soft);
+    transition: transform 0.25s ease;
+}
+
+.admin-acc.open .admin-acc-head svg {
+    transform: rotate(180deg);
+}
+
+/* the slide: the row grows from 0 to its full height */
+.admin-acc-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.25s ease;
+}
+
+.admin-acc.open .admin-acc-body {
+    grid-template-rows: 1fr;
+}
+
+.admin-acc-body > div {
+    overflow: hidden;
+    margin-left: 12px;
+    padding-left: 8px;
+    border-left: 1.5px solid var(--lilac-line);
+}
+
+.admin-acc-body .admin-menu-item {
+    font-size: 14.5px;
+}
+
+/* search results show their group under the name */
+.admin-menu-found small {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--soft);
+}
+
+.admin-menu-none {
+    margin: 6px 10px;
+    font-size: 14px;
+    color: var(--soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-acc-body,
+    .admin-acc-head svg {
+        transition: none;
+    }
+}

@@ -1,0 +1,316 @@
+.admin-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.admin-section-head h2 {
+    font-size: 40px;
+}
+
+.admin-past {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--soft);
+    cursor: pointer;
+}
+
+.admin-list {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    margin-bottom: 10px;
+    border-radius: 16px;
+    background-color: var(--surface, #ffffff);
+    border: 1px solid var(--lilac-line);
+}
+
+.admin-item-past {
+    opacity: 0.6;
+}
+
+.admin-item-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.admin-item-detail {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--soft);
+}
+
+.admin-star {
+    margin-left: 10px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background-color: var(--lavender-2);
+    color: var(--purple-text, var(--purple-deep));
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.admin-item-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-sure {
+    font-size: 14px;
+    color: var(--bad, #b4232f);
+}
+
+.admin-btn {
+    padding: 8px 16px;
+    border: 1.5px solid var(--lilac-line);
+    border-radius: 999px;
+    background-color: var(--surface, #ffffff);
+    color: var(--purple-text, var(--purple-deep));
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.admin-btn:hover {
+    background-color: var(--lavender);
+}
+
+.admin-btn-danger {
+    border-color: var(--bad, #b4232f);
+    background-color: var(--bad, #b4232f);
+    color: #ffffff;
+}
+
+.admin-btn-danger:hover {
+    background-color: #921c27;
+}
+
+.admin-btn-photos {
+    border-color: var(--purple);
+    background-color: var(--purple);
+    color: #ffffff;
+}
+
+.admin-btn-photos:hover {
+    background-color: var(--purple-deep);
+}
+
+/* a titled list inside a tab, like Board of Directors or Staff */
+.admin-group + .admin-group {
+    margin-top: 34px;
+}
+
+.admin-group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--lilac-line);
+}
+
+.admin-group-head h3 {
+    font-size: 30px;
+}
+
+.admin-group-head h3 span {
+    margin-left: 10px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background-color: var(--lavender-2);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--purple-text, var(--purple-deep));
+    vertical-align: middle;
+}
+
+.admin-group-empty {
+    margin: 0;
+    color: var(--soft);
+}
+
+/* drag and drop */
+.admin-item[draggable="true"] {
+    cursor: grab;
+}
+
+.admin-item.is-dragging {
+    opacity: 0.45;
+}
+
+.admin-item.is-over {
+    box-shadow: inset 0 3px 0 var(--purple);
+}
+
+.admin-handle {
+    flex: none;
+    display: flex;
+    align-items: center;
+    padding: 0 4px;
+    color: #adc0d0;
+}
+
+.admin-handle svg {
+    width: 12px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.admin-item-text {
+    flex: 1 1 220px;
+}
+
+.admin-nudge {
+    display: inline-flex;
+    gap: 4px;
+    margin-right: 4px;
+}
+
+.admin-hint {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--soft);
+}
+
+.admin-star-quiet {
+    background-color: var(--tint-2, #eceff2);
+    color: var(--soft);
+}
+
+.admin-item.is-over-below {
+    box-shadow: inset 0 -3px 0 var(--purple);
+}
+
+/* a group's title opens and closes it */
+.admin-group-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+}
+
+.admin-group-toggle svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--purple-text, var(--purple));
+    transition: transform 0.2s;
+}
+
+.admin-group-toggle[aria-expanded="true"] svg {
+    transform: rotate(90deg);
+}
+
+.admin-group-toggle:hover h3 {
+    color: var(--purple-text, var(--purple-deep));
+}
+
+/* smaller buttons and title at the top of each tab */
+.admin-section-head h2 {
+    font-size: clamp(28px, 3.4vw, 36px);
+}
+
+.admin-section-head .button {
+    padding: 10px 18px;
+    font-size: 12px;
+}
+
+/* the quick On / Off switch on rows like announcements and Give page notices */
+.admin-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px 5px 6px;
+    border: 1px solid var(--lilac-line);
+    border-radius: 999px;
+    background-color: var(--surface, #ffffff);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--soft);
+    cursor: pointer;
+}
+
+.admin-switch span {
+    position: relative;
+    width: 28px;
+    height: 16px;
+    border-radius: 999px;
+    background-color: var(--switch-off, #d7dce2);
+    transition: background-color 0.15s;
+}
+
+.admin-switch span::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    transition: transform 0.15s;
+}
+
+.admin-switch.is-on {
+    border-color: var(--purple);
+    color: var(--purple-text, var(--purple-deep));
+}
+
+.admin-switch.is-on span {
+    background-color: var(--purple);
+}
+
+.admin-switch.is-on span::after {
+    transform: translateX(12px);
+}
+
+/* the year switch over a list, and the round up and down arrows on each row
+   (these lived with the old Partners tab, and the lists and the Photos window still use them) */
+.sa-years {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.sa-arrow {
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid var(--lilac-line);
+    border-radius: 50%;
+    background-color: var(--surface, #ffffff);
+    color: var(--purple-text, var(--purple-deep));
+    cursor: pointer;
+}
+
+.sa-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
