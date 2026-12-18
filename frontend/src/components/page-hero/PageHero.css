@@ -8,9 +8,9 @@
     isolation: isolate;
     text-align: left;
     color: #ffffff;
-    background-color: var(--night, #14161f);
+    background-color: var(--night, #0B1422);
     background-image:
-        radial-gradient(ellipse 55% 80% at 95% 0%, rgba(46, 58, 140, 0.85) 0%, rgba(46, 58, 140, 0) 70%),
+        radial-gradient(ellipse 55% 80% at 95% 0%, rgba(46, 74, 120, 0.85) 0%, rgba(46, 74, 120, 0) 70%),
         linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
     background-size: auto, 48px 48px, 48px 48px;
@@ -57,7 +57,7 @@
     margin: 0;
     font-size: clamp(38px, 5.6vw, 72px);
     font-weight: 800;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.015em;
     line-height: 1.02;
     color: #ffffff;
 }

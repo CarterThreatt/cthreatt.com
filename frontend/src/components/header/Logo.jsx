@@ -3,12 +3,15 @@ import { Link } from "react-router-dom";
 import Mark from "../brand/Mark";
 import site from "../../site";
 
-// The mark and the wordmark ("cthreatt."), drawn in code so they follow light and dark mode
+// The gold icon and the THREATT wordmark with a short gold rule under it, drawn in code so they follow light and dark mode
 const Logo = () => {
     return (
         <Link to="/" className="logo" aria-label={site.name + ", home"}>
-            <Mark size={36} />
-            <span className="logo-word">{site.wordmark}<span className="logo-dot">.</span></span>
+            <Mark size={34} />
+            <span className="logo-words">
+                <span className="logo-word">{site.wordmark}</span>
+                <span className="logo-rule"></span>
+            </span>
         </Link>
     );
 };

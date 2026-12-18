@@ -45,6 +45,6 @@ only has to be added there and in the server's Joi check.
 
 ## Design
 
-- Fonts (Google Fonts, in `public/index.html`): Bricolage Grotesque for titles, Inter for text, JetBrains Mono for small labels
-- Colors: Ink `#14161F`, Indigo `#2E3A8C`, Sweetgrass gold `#D4A852`, Paper `#F5F4EF`, set at the top of `src/index.css` (with a dark mode)
-- The logo mark is drawn in `src/components/brand/Mark.jsx`
+- Fonts (Google Fonts, in `public/index.html`): Syne for titles and the wordmark, Inter for text and labels
+- Colors: Navy `#0F1B2D`, Gold `#B8975A`, Steel `#9FB0C8`, Cream `#F4F2ED`, set at the top of `src/index.css` (with a dark mode)
+- The logo (gold icon, THREATT wordmark, a short gold rule under it) is in `src/components/brand/Mark.jsx` and `src/components/header/Logo.jsx`

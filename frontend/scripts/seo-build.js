@@ -177,7 +177,7 @@ const run = async () => {
         const page = {
             path: route,
             fullTitle: project.title + " · Work | " + site.name,
-            description: project.summary || (project.title + ": a " + String(project.kind || "project").toLowerCase() + " by Carter Threatt."),
+            description: project.summary || (project.title + ": a " + String(project.kind || "project").toLowerCase() + " by Threatt."),
             image: project.img_url || ""
         };
         writePage(route, pageHtml(template, tagsFor(site, page, [projectData(project)])));

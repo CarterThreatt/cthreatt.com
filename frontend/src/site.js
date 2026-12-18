@@ -1,9 +1,11 @@
 // Contact details and outside links used across the site, in one place.
 // Change one here and it changes everywhere it shows.
 const site = {
-    name: "Carter Threatt",
-    // the wordmark in the header and footer (the gold period is added by the Logo)
-    wordmark: "cthreatt",
+    name: "Threatt",
+    // the wordmark in the header and footer, with a short gold rule under it
+    wordmark: "THREATT",
+    // the person behind the studio (the About page and the copyright line)
+    owner: "Carter Threatt",
     legalName: "Carter Threatt",
     tagline: "Websites, portals and web apps",
     area: "Rock Hill & Columbia, SC",

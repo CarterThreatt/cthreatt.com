@@ -1,6 +1,6 @@
 This page holds the legal policies for the cthreatt.com website (https://cthreatt.com): its Terms of Use, Cookies Policy and Privacy Policy.
 
-In these policies, "I," "me" and "my" mean Carter Threatt, who runs this website and the web design and development business it describes. "You" means anyone who visits the website or contacts me through it.
+In these policies, "I," "me" and "my" mean Carter Threatt, doing business as Threatt, who runs this website and the web design and development business it describes. "You" means anyone who visits the website or contacts me through it.
 
 ## Terms of Use
 

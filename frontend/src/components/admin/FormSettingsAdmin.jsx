@@ -113,7 +113,7 @@ const FormSettings = (props) => {
                     <div className="forms-preview" aria-label="Preview">
                         <p className="forms-preview-label">Preview</p>
                         <div className="forms-preview-card">
-                            <p className="forms-preview-band">cthreatt.</p>
+                            <p className="forms-preview-band">THREATT</p>
                             <h4>{values.heading.replace(/\{name\}/g, "Jessica")}</h4>
                             {values.body.split(/\n\s*\n/).filter((part) => part.trim()).map((part, index) => (
                                 <p key={index}>{part.replace(/\{name\}/g, "Jessica")}</p>

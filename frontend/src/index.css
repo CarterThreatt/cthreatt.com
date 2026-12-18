@@ -1,53 +1,54 @@
 /* Generic styles only. Each page and component has its own css file next to it. */
 
-/* Brand (see the brand guide): Ink #14161F, Indigo #2E3A8C, Sweetgrass gold #D4A852 and Paper #F5F4EF.
-   Bricolage Grotesque for titles, Inter for everything else, JetBrains Mono for small labels.
+/* Brand: Threatt (see the brand guide). Navy #0F1B2D, Gold #B8975A, Steel #9FB0C8 and Cream #F4F2ED.
+   Syne for titles and the wordmark, Inter for everything else, Inter in wide spaced capitals for small labels.
    The fonts load from Google Fonts in public/index.html. */
 
 :root {
-    /* Ink: words and dark panels */
-    --ink: #14161f;
+    /* Navy: words and dark panels */
+    --ink: #0B1422;
     /* words on buttons that stay white in dark mode too (they sit on photos and color) */
-    --on-white: #14161f;
-    /* Indigo, the brand color. The shared components call it navy and blue. */
-    --navy: #2e3a8c;
-    --navy-deep: #222b6b;
-    --blue: #2e3a8c;
-    --blue-deep: #222b6b;
-    /* Periwinkle: Indigo, lightened, for accents on dark panels */
-    --sky: #9aa5f5;
-    /* Sweetgrass gold: the period in the logo, badges and small highlights. Use it sparingly. */
-    --gold: #d4a852;
-    --grey: #d4a852;
+    --on-white: #0B1422;
+    /* Navy is also the main button color. The shared components call it navy and blue. */
+    --navy: #0F1B2D;
+    --navy-deep: #08111F;
+    --blue: #0F1B2D;
+    --blue-deep: #08111F;
+    /* Steel: a light navy, for accents on dark panels */
+    --sky: #9FB0C8;
+    /* Gold: the icon tile, the rule under the wordmark, badges and small highlights. Use it sparingly. */
+    --gold: #B8975A;
+    --grey: #B8975A;
 
-    /* Paper: the warm off-white the panels sit on */
-    --mist: #f5f4ef;
+    /* Cream: the warm off-white the panels sit on */
+    --mist: #f4f2ed;
     --mist-2: #ebe9e1;
-    --soft: #5a5e6e;
+    --soft: #556070;
     --line: #e2e0d8;
-    --gradient: linear-gradient(100deg, #14161f 0%, #2e3a8c 100%);
+    --gradient: linear-gradient(100deg, #0B1422 0%, #0F1B2D 100%);
     /* soft tints of the brand colors, for panels and cards */
-    --tint: #eeeff8;
-    --tint-navy: #ecedf7;
-    --tint-blue: #eef0fb;
+    --tint: #EDF0F5;
+    --tint-navy: #EBEEF3;
+    --tint-blue: #EEF1F6;
     --tint-grey: #f4efe3;
 
     /* the names the shared components were first written with, pointed at the brand colors */
     --purple: var(--navy);
     --purple-deep: var(--navy-deep);
     --cyan: var(--sky);
-    --cyan-deep: #5b67c9;
+    --cyan-deep: #6E86A8;
     --tint-purple: var(--tint-navy);
     --tint-cyan: var(--tint-grey);
     --lavender: var(--mist);
     --lavender-2: var(--mist-2);
     --lilac-line: var(--line);
     --plum: var(--ink);
-    --plum-deep: #0c0d13;
+    --plum-deep: #060B14;
 
-    --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+    --font-display: "Syne", "Inter", system-ui, sans-serif;
     --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    /* the small spaced capitals (labels) */
+    --font-mono: "Inter", system-ui, sans-serif;
     --font-serif: var(--font-display);
 
     --radius-photo: 22px;
@@ -70,38 +71,38 @@
 [data-theme="dark"] {
     color-scheme: dark;
 
-    /* the page, the quiet bands, and the footer: Ink, deepened, with a little indigo in it */
-    --mist: #0e0f16;
+    /* the page, the quiet bands, and the footer: Navy, deepened */
+    --mist: #0A1220;
     --mist-2: #171925;
-    --line: #262938;
-    --line-soft: #1d202c;
-    --line-strong: #353949;
+    --line: #1F2B40;
+    --line-soft: #18233A;
+    --line-strong: #2C3A52;
     --outline: rgba(255, 255, 255, 0.24);
 
     /* the panels and cards, and the dark bands (a little deeper than the page) */
-    --surface: #161823;
-    --night: #08090d;
+    --surface: #0F1A2B;
+    --night: #060C17;
 
-    --tint: #1a1d33;
-    --tint-navy: #1c1f38;
-    --tint-blue: #191d3a;
-    --tint-grey: #211e18;
+    --tint: #13223A;
+    --tint-navy: #15243C;
+    --tint-blue: #14233D;
+    --tint-grey: #1E1C17;
     --tint-purple: var(--tint-navy);
     --tint-cyan: var(--tint-grey);
-    --tint-2: #23274a;
-    --switch-off: #353949;
-    --logo-tile: #eceef5;
+    --tint-2: #1D2E4A;
+    --switch-off: #2C3A52;
+    --logo-tile: #ECEFF4;
 
     /* words */
-    --ink: #eceef5;
+    --ink: #ECEFF4;
     --soft: #a6aabd;
     --body: #d3d6e3;
     --nav-text: rgba(236, 238, 245, 0.85);
-    --purple-text: #b9c0f7;
-    --blue-text: #9aa5f5;
-    --cyan-text: #b9c0f7;
-    --blue: #4a57c4;
-    --blue-deep: #5b67d6;
+    --purple-text: #C3CEDD;
+    --blue-text: #9FB0C8;
+    --cyan-text: #C3CEDD;
+    --blue: #24406B;
+    --blue-deep: #2F4F80;
 
     /* the bar across the top, and menus that drop down from it */
     --header-bg: rgba(14, 15, 22, 0.85);
@@ -161,13 +162,13 @@ body {
     overflow: hidden;
 }
 
-/* Titles are Bricolage Grotesque, set tight */
+/* Titles are Syne */
 h1, h2 {
     margin: 0;
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1.08;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
 }
 
 h3 {
@@ -229,13 +230,13 @@ img {
     margin-bottom: var(--gap);
 }
 
-/* a short label above a title: small monospaced capitals, the brand's "code comment" voice */
+/* a short label above a title: small, widely spaced capitals */
 .eyebrow {
     margin: 0 0 16px;
     font-family: var(--font-mono);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--blue-text, var(--blue));
 }

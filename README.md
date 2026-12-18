@@ -1,6 +1,6 @@
 # cthreatt.com
 
-Carter Threatt's freelance website: custom websites, client portals and web apps. A React app with an Express + MongoDB server,
+Carter Threatt's freelance website (brand: THREATT): custom websites, client portals and web apps. A React app with an Express + MongoDB server,
 built the same way as `mdsfwebsite`, `rhsdfwebsite` and `etpwebsite` (this repo started as a copy of `etpwebsite`).
 
 - `frontend/` is the React site (Create React App, a Render Static Site)
@@ -37,6 +37,6 @@ that isn't shown there.
 
 ## Brand
 
-Ink `#14161F`, Indigo `#2E3A8C`, Sweetgrass gold `#D4A852` (sparingly), Paper `#F5F4EF`.
-Bricolage Grotesque for titles, Inter for text, JetBrains Mono for small labels.
-The mark is drawn in code in `frontend/src/components/brand/Mark.jsx`; the PNG icons in `server/site-images` match it.
+THREATT. Navy `#0F1B2D`, Gold `#B8975A` (sparingly), Steel `#9FB0C8`, Cream `#F4F2ED`.
+Syne for titles and the THREATT wordmark (wide capitals), Inter for text, Inter in wide spaced capitals for small labels.
+The gold icon with the navy T is drawn in code in `frontend/src/components/brand/Mark.jsx`; the PNG icons in `server/site-images` match it.

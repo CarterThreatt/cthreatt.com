@@ -41,7 +41,7 @@
 }
 
 .showcase-tab.is-on {
-    background-color: rgba(154, 165, 245, 0.16);
+    background-color: rgba(159, 176, 200, 0.16);
     color: #ffffff;
 }
 
@@ -49,7 +49,7 @@
     padding: 1px 7px;
     border-radius: 999px;
     background-color: var(--gold);
-    color: #14161f;
+    color: #0B1422;
     font-size: 11px;
 }
 
@@ -122,7 +122,7 @@
     border-radius: 50%;
 }
 
-.dot-indigo { background-color: #9aa5f5; }
+.dot-indigo { background-color: #9FB0C8; }
 .dot-gold { background-color: var(--gold); }
 .dot-green { background-color: #63c58d; }
 
@@ -135,7 +135,7 @@
     padding: 16px 18px 18px;
     border-radius: 14px;
     background-color: #ffffff;
-    color: #14161f;
+    color: #0B1422;
     box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.55);
     transform: rotate(-1.5deg);
 }
@@ -149,14 +149,14 @@
     font-size: 10.5px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #2e3a8c;
+    color: #0F1B2D;
 }
 
 .showcase-edit-bar button {
     padding: 4px 12px;
     border: 0;
     border-radius: 999px;
-    background-color: #2e3a8c;
+    background-color: #0F1B2D;
     color: #ffffff;
     font: inherit;
     font-size: 10.5px;
@@ -165,7 +165,7 @@
 .showcase-edit-title {
     margin: 0 0 6px;
     padding: 6px 8px;
-    border: 1.5px dashed #9aa5f5;
+    border: 1.5px dashed #9FB0C8;
     border-radius: 8px;
     font-family: var(--font-display);
     font-size: 19px;
@@ -183,7 +183,7 @@
     height: 18px;
     margin-left: 2px;
     vertical-align: -3px;
-    background-color: #2e3a8c;
+    background-color: #0F1B2D;
     animation: caret 1s steps(1) infinite;
 }
 
@@ -195,7 +195,7 @@
     margin: 0;
     font-size: 13px;
     line-height: 1.5;
-    color: #5a5e6e;
+    color: #556070;
 }
 
 @media (max-width: 600px) {

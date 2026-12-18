@@ -29,22 +29,22 @@ const siteUrl = () => {
     return url.endsWith("/") ? url : url + "/";
 };
 
-// the email's look: the brand's ink header, a white card, one indigo button
+// the email's look: the brand's navy header, a white card, one navy button
 const layout = (heading, paragraphs, buttonText, buttonLink, note) => `
 <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f5f4ef;padding:28px 12px;font-family:Arial,Helvetica,sans-serif;">
 <tr><td align="center">
 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background-color:#ffffff;border-radius:16px;border:1px solid #e2e0d8;">
-<tr><td align="center" style="background-color:#14161F;border-radius:16px 16px 0 0;padding:20px 24px 18px;color:#ffffff;font-size:13px;letter-spacing:2px;text-align:center;"><img src="${logoUrl()}" width="180" alt="Carter Threatt" style="display:block;margin:0 auto;width:180px;height:auto;border:0;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:2px;"></td></tr>
+<tr><td align="center" style="background-color:#0B1422;border-radius:16px 16px 0 0;padding:20px 24px 18px;color:#ffffff;font-size:13px;letter-spacing:2px;text-align:center;"><img src="${logoUrl()}" width="180" alt="Threatt" style="display:block;margin:0 auto;width:180px;height:auto;border:0;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:2px;"></td></tr>
 <tr><td style="padding:30px 28px 10px;">
-<h1 style="margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:26px;line-height:1.25;color:#14161F;">${heading}</h1>
+<h1 style="margin:0 0 16px;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:26px;line-height:1.25;color:#0B1422;">${heading}</h1>
 ${paragraphs.map((text) => `<p style="margin:0 0 14px;font-size:15px;line-height:1.65;color:#3f4252;">${text}</p>`).join("")}
 </td></tr>
 ${buttonLink ? `<tr><td align="center" style="padding:10px 28px 26px;">
-<a href="${buttonLink}" style="display:inline-block;padding:14px 30px;border-radius:999px;background-color:#2E3A8C;color:#ffffff;font-size:14px;font-weight:bold;letter-spacing:1px;text-decoration:none;">${buttonText}</a>
+<a href="${buttonLink}" style="display:inline-block;padding:14px 30px;border-radius:999px;background-color:#0F1B2D;color:#ffffff;font-size:14px;font-weight:bold;letter-spacing:1px;text-decoration:none;">${buttonText}</a>
 </td></tr>
-<tr><td style="padding:0 28px 26px;font-size:12px;line-height:1.6;color:#7c7f8c;">${note}<br>If the button doesn’t work, copy this link: <span style="color:#14161F;word-break:break-all;">${buttonLink}</span></td></tr>` : `<tr><td style="padding:0 28px 22px;">${note || ""}</td></tr>`}
+<tr><td style="padding:0 28px 26px;font-size:12px;line-height:1.6;color:#7c7f8c;">${note}<br>If the button doesn’t work, copy this link: <span style="color:#0B1422;word-break:break-all;">${buttonLink}</span></td></tr>` : `<tr><td style="padding:0 28px 22px;">${note || ""}</td></tr>`}
 </table>
-<p style="margin:16px 0 0;font-size:11px;color:#7c7f8c;">Carter Threatt · Websites, portals &amp; web apps · Rock Hill &amp; Columbia, SC · cthreatt.com</p>
+<p style="margin:16px 0 0;font-size:11px;color:#7c7f8c;">Threatt · Websites, portals &amp; web apps · Rock Hill &amp; Columbia, SC · cthreatt.com</p>
 </td></tr>
 </table>`;
 
@@ -81,16 +81,16 @@ const send = async (to, subject, html, replyTo) => {
 const sendInvite = (user, token, invitedBy, access) => {
     const link = siteUrl() + "admin/welcome/" + token;
     const list = `<table cellpadding="0" cellspacing="0" style="width:100%;border-radius:12px;background-color:#f5f4ef;border:1px solid #e2e0d8;">
-<tr><td style="padding:14px 18px 4px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#14161F;">Your access</td></tr>
-${access.map((item) => `<tr><td style="padding:3px 18px;font-size:15px;line-height:1.5;color:#14161F;">&#9679;&nbsp; ${escape(item)}</td></tr>`).join("")}
+<tr><td style="padding:14px 18px 4px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#0B1422;">Your access</td></tr>
+${access.map((item) => `<tr><td style="padding:3px 18px;font-size:15px;line-height:1.5;color:#0B1422;">&#9679;&nbsp; ${escape(item)}</td></tr>`).join("")}
 <tr><td style="padding:0 0 12px;"></td></tr></table>`;
     // how to get back to the admin page later, since there's no link to it in the menu
     const adminLink = siteUrl() + "admin";
     const findIt = `<table cellpadding="0" cellspacing="0" style="width:100%;border-radius:12px;background-color:#f5f4ef;border:1px solid #e2e0d8;">
-<tr><td style="padding:14px 18px 4px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#14161F;">Finding the admin page later</td></tr>
-<tr><td style="padding:3px 18px;font-size:15px;line-height:1.55;color:#14161F;">&#9679;&nbsp; Go to <a href="${adminLink}" style="color:#14161F;">${escape(adminLink.replace(/^https?:\/\//, ""))}</a>. Bookmark it to make it easy.</td></tr>
-<tr><td style="padding:3px 18px;font-size:15px;line-height:1.55;color:#14161F;">&#9679;&nbsp; Or scroll to the very bottom of any page on the website and tap the small <b>Admin</b> link (with a lock) under the copyright line.</td></tr>
-<tr><td style="padding:3px 18px;font-size:15px;line-height:1.55;color:#14161F;">&#9679;&nbsp; Sign in with this email address and your password. If you forget it, use <b>Forgot password</b> on the sign in page.</td></tr>
+<tr><td style="padding:14px 18px 4px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#0B1422;">Finding the admin page later</td></tr>
+<tr><td style="padding:3px 18px;font-size:15px;line-height:1.55;color:#0B1422;">&#9679;&nbsp; Go to <a href="${adminLink}" style="color:#0B1422;">${escape(adminLink.replace(/^https?:\/\//, ""))}</a>. Bookmark it to make it easy.</td></tr>
+<tr><td style="padding:3px 18px;font-size:15px;line-height:1.55;color:#0B1422;">&#9679;&nbsp; Or scroll to the very bottom of any page on the website and tap the small <b>Admin</b> link (with a lock) under the copyright line.</td></tr>
+<tr><td style="padding:3px 18px;font-size:15px;line-height:1.55;color:#0B1422;">&#9679;&nbsp; Sign in with this email address and your password. If you forget it, use <b>Forgot password</b> on the sign in page.</td></tr>
 <tr><td style="padding:0 0 12px;"></td></tr></table>`;
     return send(user.email, "You’re invited to help update the cthreatt.com website", layout(
         "Hi " + escape(user.name.split(" ")[0]) + ", you’re invited",
@@ -98,7 +98,7 @@ ${access.map((item) => `<tr><td style="padding:3px 18px;font-size:15px;line-heig
             escape(invitedBy) + " invited you to help keep the cthreatt.com website up to date. Here is what your account can update:",
             list,
             findIt,
-            "If you have any questions about your access or how to use the website admin, please contact " + escape(contactName()) + ", who manages the website, at <a href=\"mailto:" + escape(contactEmail()) + "\" style=\"color:#14161F;\">" + escape(contactEmail()) + "</a>.",
+            "If you have any questions about your access or how to use the website admin, please contact " + escape(contactName()) + ", who manages the website, at <a href=\"mailto:" + escape(contactEmail()) + "\" style=\"color:#0B1422;\">" + escape(contactEmail()) + "</a>.",
             "To get started, press the button below to choose your password. You’ll sign in with this email address."
         ],
         "Set Up My Account",
@@ -123,7 +123,7 @@ const sendReset = (user, token) => {
 const sendFormNotice = (to, subject, heading, rows, replyTo) => {
     const table = `<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e2e0d8;border-radius:12px;">${rows.map(([label, value], index) => `
 <tr><td style="padding:10px 14px;${index > 0 ? "border-top:1px solid #ecebe5;" : ""}width:120px;vertical-align:top;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#7c7f8c;">${escape(label)}</td>
-<td style="padding:10px 14px;${index > 0 ? "border-top:1px solid #ecebe5;" : ""}font-size:15px;line-height:1.6;color:#14161F;white-space:pre-wrap;">${escape(value)}</td></tr>`).join("")}</table>`;
+<td style="padding:10px 14px;${index > 0 ? "border-top:1px solid #ecebe5;" : ""}font-size:15px;line-height:1.6;color:#0B1422;white-space:pre-wrap;">${escape(value)}</td></tr>`).join("")}</table>`;
     return send(to, subject, layout(heading, [table], "", "", `<p style="margin:0;font-size:12px;color:#7c7f8c;">Press Reply to answer them. This was also saved on the website admin’s Messages tab.</p>`), replyTo);
 };
 

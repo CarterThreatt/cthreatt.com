@@ -21,8 +21,11 @@ const Footer = () => {
                 <div className="footer-top">
                     <div className="footer-brand">
                         <Link to="/" className="footer-logo" aria-label={site.name + ", home"}>
-                            <Mark size={44} />
-                            <span>{site.wordmark}<span className="logo-dot">.</span></span>
+                            <Mark size={48} />
+                            <span className="footer-words">
+                                <span className="footer-word">{site.wordmark}</span>
+                                <span className="footer-rule"></span>
+                            </span>
                         </Link>
                         <Editable k="footer.tagline" as="p" className="footer-tag">Custom websites, portals and web apps, each with an admin you can run yourself. Built in South Carolina.</Editable>
                         <Link className="button button-solid" to="/start">Start a project</Link>
@@ -53,7 +56,7 @@ const Footer = () => {
                 </div>
 
                 <div className="footer-bottom">
-                    <p className="footer-copy">© {new Date().getFullYear()} {site.legalName}. Designed and built by hand in South Carolina.</p>
+                    <p className="footer-copy">© {new Date().getFullYear()} {site.legalName}. Designed and built by {site.owner} in South Carolina.</p>
                     <ThemeToggle />
                     <Link className="footer-privacy" to="/legal">Terms &amp; Privacy</Link>
                     {/* quiet, so it's there without standing out */}

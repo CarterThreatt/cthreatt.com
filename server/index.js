@@ -1730,7 +1730,7 @@ app.put("/api/settings/forms/:form", allow("form-settings"), async (req, res) =>
 // ---------------------------------------------------------------
 
 const seoPages = [
-    { path: "/", name: "Home", title: "Carter Threatt · Custom Websites, Portals & Web Apps in South Carolina", description: "Custom websites, client portals and web apps for nonprofits and small businesses, each with an admin you can run yourself. Based in Rock Hill and Columbia, SC.", image: "site-share.jpg" },
+    { path: "/", name: "Home", title: "Threatt · Custom Websites, Portals & Web Apps in South Carolina", description: "Custom websites, client portals and web apps for nonprofits and small businesses, each with an admin you can run yourself. Based in Rock Hill and Columbia, SC.", image: "site-share.jpg" },
     { path: "/work", name: "Work", title: "Work · Websites, Portals & Integrations", description: "Websites, portals and integrations I’ve designed and built, including marliedrusullivan.org, rhsdfoundation.org and cthreatt.com.", image: "site-share.jpg" },
     { path: "/services", name: "Services", title: "Services · Websites, Portals, Integrations & Care", description: "Custom websites, admin panels, client portals, web apps, integrations between the tools you use, and hosting and care after launch.", image: "site-share.jpg" },
     { path: "/pricing", name: "Pricing", title: "Pricing · Website Builds and Care Plans", description: "Clear, fixed prices for website builds, custom portals and monthly care plans that include hosting. Nonprofit pricing available.", image: "site-share.jpg" },
@@ -1742,7 +1742,7 @@ const seoPages = [
 
 const defaultSeoSite = {
     url: "https://cthreatt.com",
-    name: "Carter Threatt",
+    name: "Threatt",
     description: seoPages[0].description,
     image: "site-share.jpg",
     google: "",
