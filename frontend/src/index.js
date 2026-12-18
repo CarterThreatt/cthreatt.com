@@ -14,6 +14,7 @@ import Process from './pages/process/Process';
 import About from './pages/about/About';
 import Start from './pages/start/Start';
 import Legal from './pages/legal/Legal';
+import Portal from './pages/portal/Portal';
 import NotFound from './pages/not-found/NotFound';
 import Admin from './pages/admin/Admin';
 import AdminLinkPage from './components/admin/AdminLinkPage';
@@ -32,6 +33,7 @@ const App = () => {
           <Route path="about" element={<About />} />
           <Route path="start" element={<Start />} />
           <Route path="legal" element={<Legal />} />
+          <Route path="portal" element={<Portal />} />
           <Route path="admin" element={<Admin />} />
           <Route path="admin/welcome/:link" element={<AdminLinkPage mode="welcome" />} />
           <Route path="admin/reset/:link" element={<AdminLinkPage mode="reset" />} />

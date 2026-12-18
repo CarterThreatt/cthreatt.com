@@ -7,7 +7,7 @@ import { useState, useEffect } from "react";
 // On phones the whole menu is behind one button.
 
 // the groups, in this order. A group with only one section shows that section on its own.
-const groupOrder = ["Inbox", "Portfolio", "Business", "Website", "Search & Links", "Admin"];
+const groupOrder = ["Inbox", "Clients", "Portfolio", "Business", "Website", "Search & Links", "Admin"];
 
 const lockIcon = <svg viewBox="0 0 24 24" aria-label="Locked"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" strokeWidth="2.2" /><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" strokeWidth="2.2" /></svg>;
 const chevron = <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>;

@@ -16,6 +16,7 @@ import RedirectsAdmin from "../../components/admin/RedirectsAdmin";
 import LegalAdmin from "../../components/admin/LegalAdmin";
 import FormSettingsAdmin from "../../components/admin/FormSettingsAdmin";
 import SiteImagesAdmin from "../../components/admin/SiteImagesAdmin";
+import ClientsAdmin from "../../components/admin/ClientsAdmin";
 import AdminMenu from "../../components/admin/AdminMenu";
 import LockedSection from "../../components/admin/LockedSection";
 import ChangePassword from "../../components/admin/ChangePassword";
@@ -155,7 +156,8 @@ const Admin = () => {
                                     {!current.locked && current.key == "legal" && <LegalAdmin token={token} />}
                                     {!current.locked && current.key == "form-settings" && <FormSettingsAdmin token={token} />}
                                     {!current.locked && current.key == "site-images" && <SiteImagesAdmin token={token} />}
-                                    {!current.locked && !["users", "photos", "announcements", "forms", "seo", "pages", "dashboard", "activity", "redirects", "legal", "form-settings", "site-images"].includes(current.key) && <AdminSection key={current.key} config={current} token={token} />}
+                                    {!current.locked && current.key == "clients" && <ClientsAdmin token={token} />}
+                                    {!current.locked && !["users", "photos", "announcements", "forms", "seo", "pages", "dashboard", "activity", "redirects", "legal", "form-settings", "site-images", "clients"].includes(current.key) && <AdminSection key={current.key} config={current} token={token} />}
                                     </div>
                                 </div>
                             )}

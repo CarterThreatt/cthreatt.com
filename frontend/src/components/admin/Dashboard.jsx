@@ -64,6 +64,10 @@ const Dashboard = (props) => {
         const showing = data.projects.filter((item) => !item.hidden).length;
         tiles.push({ label: "Projects showing", value: showing, go: "projects" });
     }
+    if (data.clients !== undefined) {
+        tiles.push({ label: "New client requests", value: data.clients.new_requests, go: "clients", hot: data.clients.new_requests > 0 });
+        tiles.push({ label: "Awaiting signature", value: data.clients.awaiting_signature, go: "clients" });
+    }
     if (data.unread !== undefined) {
         tiles.push({ label: "Unread messages", value: data.unread, go: "forms", hot: data.unread > 0 });
     }

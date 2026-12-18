@@ -7,6 +7,14 @@ const money = (value) => "$" + Number(value).toLocaleString("en-US");
 
 const adminConfig = [
     {
+        // its own page (ClientsAdmin): clients, proposals and contracts, requests, care plans, invoices, files
+        key: "clients",
+        group: "Clients",
+        section: "clients",
+        tab: "Clients",
+        keywords: "client portal proposals contracts change requests care plans invoices files billing"
+    },
+    {
         key: "projects",
         group: "Portfolio",
         section: "projects",
@@ -57,6 +65,7 @@ const adminConfig = [
             { name: "summary", label: "Who it’s for", type: "textarea", rows: "3", max: 300, hint: "One or two sentences." },
             { name: "includes", label: "What’s included", type: "textarea", rows: "8", max: 3000, hint: "One item per line. Add-ons usually leave this empty." },
             { name: "timeline", label: "Timeline", type: "text", max: 80, hint: "Optional. Like 4 to 6 weeks" },
+            { name: "stripe_price_id", label: "Stripe price", type: "text", max: 100, hint: "Care plans only, for later: the plan’s Stripe Price ID (price_...). Not used until Stripe is connected." },
             { name: "hidden", label: "Hide this price from the website", type: "checkbox" }
         ],
         title: (item) => item.name,

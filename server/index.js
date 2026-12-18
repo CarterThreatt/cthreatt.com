@@ -145,6 +145,13 @@ const describeChange = (req, path, body) => {
     if (first == "seo" && !second) return ["SEO", "Changed the SEO settings"];
     if (first == "seo" && second == "rebuild") return ["SEO", "Rebuilt the website"];
     if (first == "site-images") return ["Site Images", (item.replaced ? "Replaced " : "Uploaded ") + item.name];
+    if (first == "clients") {
+        const clientName = (item.client && item.client.name) || item.name || "a client";
+        const what = { documents: "a proposal or contract", requests: "a change request", invoices: "an invoice", files: "a file", "pending-plan": "a care plan change" }[third] || "";
+        if (!second) return ["Clients", "Added client" + quoted(clientName)];
+        if (method == "DELETE" && !third) return ["Clients", "Deleted client" + quoted(clientName)];
+        return ["Clients", (method == "DELETE" ? "Removed " : method == "POST" ? "Added or sent " : "Changed ") + (what || "the details") + " for" + quoted(clientName)];
+    }
     if (first == "settings" && second == "privacy") return ["Legal Pages", "Changed the Legal page" + (item.effective ? " (effective " + item.effective + ")" : "")];
     if (first == "settings" && second == "forms") return ["Form Settings", "Changed the " + (formNames[third] || third) + " form settings"];
     if (first == "messages" && method == "DELETE") return ["Messages", "Deleted a message from " + (item.name || "someone")];
@@ -323,6 +330,8 @@ const planSchema = new mongoose.Schema({
     includes: String,
     timeline: String,
     badge: String,
+    // the Stripe price for this plan (price_...), for when Stripe is connected (billing.js)
+    stripe_price_id: String,
     hidden: Boolean,
     order: Number
 });
@@ -401,6 +410,8 @@ const sections = {
     plans: "Pricing",
     services: "Services",
     steps: "Process & FAQs",
+    // the client portal: clients, proposals and contracts, requests, care plans, invoices and files
+    clients: "Clients & client portal",
     photos: "Photo Focus",
     announcements: "Announcements",
     // reading and answering what people send through the website's forms
@@ -1041,6 +1052,7 @@ const validatePlan = (item) => {
         includes: text(3000),
         timeline: text(80),
         badge: text(30),
+        stripe_price_id: text(100),
         hidden: Joi.boolean().default(false),
         order: Joi.number().integer().min(0).max(9999)
     });
@@ -1836,6 +1848,9 @@ app.put("/api/seo", allow("seo"), async (req, res) => {
 // today's date in Rock Hill, as "YYYY-MM-DD" like the saved dates
 const todayText = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 
+// the client portal's counts for the dashboard (set up near the bottom, once portal.js is loaded)
+let portalApi = null;
+
 // everything the dashboard shows, only for the parts of the site this person can change
 app.get("/api/dashboard", async (req, res) => {
     const user = await userFromRequest(req);
@@ -1876,6 +1891,9 @@ app.get("/api/dashboard", async (req, res) => {
     if (can("pages")) {
         const history = await ContentHistory.find().sort({ at: -1 }).limit(5);
         out.edits = history.map((item) => ({ key: item.key, by: item.by, at: item.at }));
+    }
+    if (can("clients") && portalApi) {
+        out.clients = await portalApi.dashboardCounts();
     }
     const seo = await loadSeo();
     out.analytics = { tracking: seo.site.analytics || "", connected: analyticsReady() };
@@ -2162,6 +2180,11 @@ app.post("/api/site-images", allow("site-images"), upload.single("image"), (req,
     fs.renameSync(req.file.path, target);
     res.send({ name: name, replaced: exists });
 });
+
+// ---------------------------------------------------------------
+// The client portal and the Clients tab (portal.js), with billing in billing.js
+// ---------------------------------------------------------------
+portalApi = require("./portal")({ app, mongoose, Joi, allow, sign, scramble, mailer, Plan, Step, todayText });
 
 // any route that fails (most often because the database is not connected) sends a clear message
 app.use((error, req, res, next) => {

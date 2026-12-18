@@ -210,7 +210,7 @@ const run = async () => {
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         listed.map((route) => "  <url><loc>" + escape(site.url + (route == "/" ? "/" : route)) + "</loc><lastmod>" + today + "</lastmod></url>").join("\n") +
         "\n</urlset>\n");
-    fs.writeFileSync(path.join(BUILD, "robots.txt"), "User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: " + site.url + "/sitemap.xml\n");
+    fs.writeFileSync(path.join(BUILD, "robots.txt"), "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /portal\n\nSitemap: " + site.url + "/sitemap.xml\n");
 
     console.log("SEO: wrote " + listed.length + " pages to the sitemap, plus robots.txt");
 

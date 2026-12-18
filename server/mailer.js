@@ -138,4 +138,13 @@ const sendConfirmation = (to, name, subject, heading, body, replyTo) => {
     return send(to, String(subject || "").replace(/\{name\}/g, first), layout(fill(heading), paragraphs, "", "", ""), replyTo);
 };
 
-module.exports = { mailReady, sendInvite, sendReset, sendFormNotice, sendConfirmation };
+// any other email in the site's look (the client portal uses this): a heading, plain paragraphs, and a button.
+// to is a list of addresses; they each get their own copy.
+const sendMessage = async (to, subject, heading, paragraphs, buttonText, link) => {
+    const html = layout(escape(heading), paragraphs.map((text) => escape(text).replace(/\n/g, "<br>")), buttonText || "", link || "", "");
+    for (const address of to) {
+        await send(address, subject, html, contactEmail());
+    }
+};
+
+module.exports = { mailReady, sendInvite, sendReset, sendFormNotice, sendConfirmation, sendMessage };

@@ -39,6 +39,7 @@ const Footer = () => {
                         <div>
                             <p className="footer-heading">Get in touch</p>
                             <Link to="/start">Start a project</Link>
+                            <Link to="/portal">Client portal</Link>
                             <a href={"mailto:" + site.email}>{site.email}</a>
                             <p className="footer-area">{site.area}</p>
                             <div className="footer-social">
